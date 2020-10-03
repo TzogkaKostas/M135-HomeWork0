@@ -1,0 +1,1 @@
+for i in `seq 1000000`; do echo "$((1 + RANDOM % 10000))|$((1 + RANDOM % 100000))"; done > random_input.txt
