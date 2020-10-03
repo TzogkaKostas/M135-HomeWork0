@@ -1,2 +1,4 @@
-./testInput
-./testOutput
+testInput
+testOutput
+random_input.txt
+random_output.txt
