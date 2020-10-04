@@ -15,25 +15,25 @@ int get_second_number(string line) {
 
 class Key_info {
 public:
-	Key_info(int value) {
+	Key_info(int second) {
 		unique_size = 1;
 		current_index = 1;
-		value_indices[value] = current_index;
+		second_indices[second] = current_index;
 		current_index++;
 	}
 
-	void insert_value(int value) {
- 		auto itr = value_indices.find(value);
-		if (itr == value_indices.end()) {
-			value_indices[value] = current_index;
+	void insert_value(int second) {
+ 		auto itr = second_indices.find(second);
+		if (itr == second_indices.end()) {
+			second_indices[second] = current_index;
 			current_index++;
 			unique_size++;
 		}
 	}
 
-	int get_index(int value) {
- 		auto itr = value_indices.find(value);
-		if (itr != value_indices.end()) {
+	int get_index(int second) {
+ 		auto itr = second_indices.find(second);
+		if (itr != second_indices.end()) {
 			return itr->second;
 		}
 		else {
@@ -46,7 +46,7 @@ public:
 	}
 
 private:
-	unordered_map <int, int> value_indices;
+	unordered_map <int, int> second_indices;
 	int unique_size;
 	int current_index;
 };
@@ -55,14 +55,13 @@ private:
 int main () {
 	string input_line;
 	unordered_map <int, Key_info*> data;
-	vector <pair<int, int>> vector_number_pairs;
+	vector <pair<int, int>> pairs;
 
 	while (getline(cin, input_line)) {
 		int first = get_first_number(input_line);
 		int second = get_second_number(input_line);
-		cout << first << "|" << second << endl;
 
-		vector_number_pairs.push_back({first, second});
+		pairs.push_back({first, second});
 
  		auto itr = data.find(first);
 		if (itr != data.end()) {
@@ -74,7 +73,7 @@ int main () {
 		}
 	}
 
-	for (auto number_pair : vector_number_pairs) {
+	for (auto number_pair : pairs) {
 		Key_info* key_info = data[number_pair.first];
 
 		int index = key_info->get_index(number_pair.second);
