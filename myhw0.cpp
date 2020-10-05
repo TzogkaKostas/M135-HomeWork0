@@ -57,9 +57,11 @@ int main () {
 	unordered_map <int, Key_info*> data;
 	vector <pair<int, int>> pairs;
 
+	int first, second;
+	Key_info* key_info;
 	while (getline(cin, input_line)) {
-		int first = get_first_number(input_line);
-		int second = get_second_number(input_line);
+		first = get_first_number(input_line);
+		second = get_second_number(input_line);
 
 		pairs.push_back({first, second});
 
@@ -68,16 +70,17 @@ int main () {
 			itr->second->insert_value(second);
 		}
 		else {
-			Key_info* key_info = new Key_info(second);
+			key_info = new Key_info(second);
 			data[first] = key_info;
 		}
 	}
 
+	int index, unique_size;
 	for (auto number_pair : pairs) {
-		Key_info* key_info = data[number_pair.first];
+		key_info = data[number_pair.first];
 
-		int index = key_info->get_index(number_pair.second);
-		int unique_size = key_info->get_unique_size();
+		index = key_info->get_index(number_pair.second);
+		unique_size = key_info->get_unique_size();
 
 		cout << number_pair.first << "|" << number_pair.second << "["
 			 << index << " of "<< unique_size << "]"<< endl;
