@@ -1,50 +1,67 @@
 import java.util.*; 
 import java.util.AbstractMap.SimpleEntry;
+import java.io.*;
 
 public class MyHw0 {
 	public static void main(String[] args) {
-		LinkedHashMap<Integer, KeyInfo> data = 
-				new LinkedHashMap<Integer, KeyInfo>();
-		Vector<SimpleEntry<Integer, Integer> > pairs = 
-				new Vector<SimpleEntry<Integer, Integer> >();  
+		BufferedReader bi = new BufferedReader(new InputStreamReader(System.in));
+		String line;
 
-		Scanner scanner = new Scanner(System.in);
-		while (scanner.hasNextLine()) {
-			String inputLine = scanner.nextLine();
-			int first = getFirstNumber(inputLine);
-			int second = getSecondNumber(inputLine);
-
-			pairs.add(new SimpleEntry<Integer, Integer>(first, second));
-
-			KeyInfo keyInfo = data.get(first);
-			if (keyInfo != null) {
-				keyInfo.insert_value(second);
-			}
-			else {
-				KeyInfo newKeyInfo = new KeyInfo(second);
-				data.put(first, newKeyInfo);
+		try {	
+			while ((line = bi.readLine()) != null) {
+				System.out.println(line + "!!");
 			}
 		}
-		scanner.close();	
+		catch (IOException e) { }
 
-		for (SimpleEntry<Integer, Integer> pair : pairs) {
-			Integer first = pair.getKey();
-			Integer second = pair.getValue();
-			KeyInfo keyInfo = data.get(pair.getKey());
+
+
+		// LinkedHashMap<Integer, KeyInfo> data = 
+		// 		new LinkedHashMap<Integer, KeyInfo>();
+		// Vector<SimpleEntry<Integer, Integer> > pairs = 
+		// 		new Vector<SimpleEntry<Integer, Integer> >();  
+
+		// Scanner scanner = new Scanner(System.in);
+		// String inputLine;
+		// Integer first, second;
+		// KeyInfo keyInfo;
+		// while (scanner.hasNextLine()) {
+		// 	inputLine = scanner.nextLine();
+		// 	first = getFirstNumber(inputLine);
+		// 	second = getSecondNumber(inputLine);
+
+		// 	pairs.add(new SimpleEntry<Integer, Integer>(first, second));
+
+		// 	keyInfo = data.get(first);
+		// 	if (keyInfo != null) {
+		// 		keyInfo.insert_value(second);
+		// 	}
+		// 	else {
+		// 		keyInfo = new KeyInfo(second);
+		// 		data.put(first, keyInfo);
+		// 	}
+		// }
+		// scanner.close();	
+
+		// int index, uniqueSize;
+		// for (SimpleEntry<Integer, Integer> pair : pairs) {
+		// 	first = pair.getKey();
+		// 	second = pair.getValue();
+		// 	keyInfo = data.get(pair.getKey());
 	
-			int index = keyInfo.getIndex(second);
-			int uniqueSize = keyInfo.getSize();
+		// 	index = keyInfo.getIndex(second);
+		// 	uniqueSize = keyInfo.getSize();
 	
-			System.out.println(first + "|" + second + "[" + index + " of " +
-					uniqueSize + "]");
-		}	
+		// 	System.out.println(first + "|" + second + "[" + index + " of " +
+		// 			uniqueSize + "]");
+		// }	
 	}
 
-	static int getFirstNumber(String line) {
+	static Integer getFirstNumber(String line) {
 		return Integer.parseInt(line.substring(0, line.indexOf("|")));
 	}
 	
-	static int getSecondNumber(String line) {
+	static Integer getSecondNumber(String line) {
 		return Integer.parseInt(line.substring(line.indexOf("|") + 1, line.length()));
 	}
 }
